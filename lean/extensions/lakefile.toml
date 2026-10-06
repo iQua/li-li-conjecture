@@ -1,0 +1,14 @@
+name = "li_li_further"
+version = "0.1.0"
+defaultTargets = ["Further"]
+
+[[require]]
+name = "li_li_generalizations"
+path = "../family"
+
+[[lean_lib]]
+name = "Further"
+roots = ["Further"]
+
+[[lean_lib]]
+name = "FurtherAudit"

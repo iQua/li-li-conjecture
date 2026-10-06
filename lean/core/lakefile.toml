@@ -1,0 +1,16 @@
+name = "li_li_lean"
+version = "0.1.0"
+defaultTargets = ["LiLi"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.34.1"
+
+[[lean_lib]]
+name = "LiLi"
+roots = ["Algebra", "WireNetwork", "RoutingMetric", "InputFamily", "InputFamilyProduct", "InputFamilyDistance", "WireCode", "AlgebraWireBridge", "CodeAlgebra", "CodeCircuit", "LiftCircuit", "PhaseMetric", "PhaseBridge", "Reduction", "InputFamilyProductCode", "InputFamilyProductFull", "InputFamilyConnected", "InputNormalization", "SubdivisionCode", "SubdivisionMetric", "ColoredCoverConnected", "HighGirth", "InputFamilyRootExcursions", "InputFamilyTreeBridge", "InputFamilyRecursion", "ComponentCode", "SimpleReduction", "ComponentMetric", "ConnectedWitness", "LeafCapacity", "PathCompleteness", "CompleteReduction", "FinalTheorem", "ThroughputOne", "ThroughputFinal", "FullStatement", "AuditSupport", "LiLi"]
+
+[[lean_exe]]
+name = "verify"
+root = "Main"

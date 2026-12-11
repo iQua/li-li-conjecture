@@ -1,0 +1,11 @@
+name = "li_li_explicit"
+version = "0.1.0"
+defaultTargets = ["V2"]
+
+[[require]]
+name = "li_li_lean"
+path = "../core"
+
+[[lean_lib]]
+name = "V2"
+roots = ["V2"]

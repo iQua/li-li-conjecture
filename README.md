@@ -6,8 +6,9 @@ This repository contains the Lean 4 proofs accompanying the paper *Network Codin
 - `lean/family`: the seed instance and its finite separation, tensor amplification, colored covers, even subdivision, and the two main theorems.
 - `lean/extensions`: the exact finite-block region and the near-linear-girth family.
 - `lean/V2`: the explicit 574-, 174- and 165-vertex witnesses, with their codes, routing certificates, exact routing optima and coding capacities; see `lean/V2/README.md`.
+- `lean/compact`: two compact 21- and 22-vertex witnesses, each with a finite binary code that beats the exact fractional routing rate; see `lean/compact/README.md`.
 
-Each directory is a Lake project pinned to Lean 4.34.1 and Mathlib; `family` and `V2` depend on `core`, and `extensions` on `family`. To build and audit everything:
+The directories `core`, `family`, `extensions` and `V2` are Lake projects pinned to Lean 4.34.1 and Mathlib; `family` and `V2` depend on `core`, and `extensions` on `family`. `compact` is standalone: plain Lean files pinned to Lean 4.19.0, without Mathlib, checked by one script per instance. To build and audit everything:
 
 ```
 cd lean/core       && lake exe cache get && lake build && lake exe verify
@@ -15,6 +16,7 @@ cd ../family       && lake exe cache get && lake build && lake exe audit_general
 cd ../extensions   && lake exe cache get && lake build Further FurtherAudit
 for f in AuditFurther AuditExactRegions AuditPaperCoverage; do lake env lean $f.lean; done
 cd ../V2           && lake exe cache get && lake build
+cd ../compact      && bash vertex21/check-kernel.sh && bash vertex22/check-kernel.sh
 ```
 
-Every audit prints its declaration counts and confirms that the proofs depend only on Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`). The explicit witnesses in `lean/V2` are not covered by these audits: their large finite data checks use `native_decide`, as described in `lean/V2/README.md`.
+Every audit prints its declaration counts and confirms that the proofs depend only on Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`). The explicit witnesses in `lean/V2` are not covered by these audits: their large finite data checks use `native_decide`, as described in `lean/V2/README.md`. The compact witnesses in `lean/compact` print their own axiom reports, which contain only the standard axioms; they do not use native evaluation.

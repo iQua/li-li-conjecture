@@ -1,7 +1,7 @@
 # Planar finite witnesses
 
 This directory contains Lean 4 certificates for the three finite
-separations in the paper *A Planar Counterexample to the Li–Li Conjecture*.
+separations in the paper *Planar Counterexamples to the Li–Li Conjecture*.
 Every supply graph is planar. Each edge has one capacity shared between
 both directions.
 

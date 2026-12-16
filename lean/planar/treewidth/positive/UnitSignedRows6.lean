@@ -1,0 +1,4 @@
+import UnitSigned
+namespace ThreeFansUnit.Bipartite374
+def compactPart6 (x : Nat) : ZRow × ZRow := (if x < 8 then (if x < 4 then (if x < 2 then (if x < 1 then ([(79,1),(261,1)],[(43,1)]) else ([(79,1),(263,1)],[(44,1)])) else (if x < 3 then ([(79,1),(265,1)],[(45,1)]) else ([(98,1),(373,1)],[(46,1)]))) else (if x < 6 then (if x < 5 then ([(98,1),(375,1)],[(47,1)]) else ([(98,1),(377,1)],[(48,1)])) else (if x < 7 then ([(99,1),(387,1)],[(49,1)]) else ([(99,1),(389,1)],[(50,1)])))) else (if x < 12 then (if x < 10 then (if x < 9 then ([(99,1),(391,1)],[(51,1)]) else ([(483,1),(571,1)],[(52,1)])) else (if x < 11 then ([(477,1),(529,1)],[(53,1)]) else ([(479,1),(563,1)],[(54,1)]))) else (if x < 14 then (if x < 13 then ([(479,1),(565,1)],[(55,1)]) else ([(115,1),(491,1)],[(56,1)])) else (if x < 15 then ([(114,1),(487,1)],[(57,1)]) else (if x < 16 then ([(66,1),(205,1)],[(58,1)]) else ([(70,1),(215,1)],[(59,1)]))))))
+end ThreeFansUnit.Bipartite374

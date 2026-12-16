@@ -7,9 +7,9 @@ This repository contains the Lean 4 proofs accompanying the paper *Network Codin
 - `lean/extensions`: the exact finite-block region and the near-linear-girth family.
 - `lean/V2`: the explicit 574-, 174- and 165-vertex witnesses, with their codes, routing certificates, exact routing optima and coding capacities; see `lean/V2/README.md`.
 - `lean/compact`: three compact 15-, 21- and 22-vertex witnesses, each with a finite binary code that beats the exact fractional routing rate; see `lean/compact/README.md`.
-- `lean/planar`: the 25-, 27- and 29-vertex planar witnesses of the paper *Planar Counterexamples to the Li–Li Conjecture*, each with a finite binary code that beats the exact fractional routing rate on a planar supply graph; see `lean/planar/README.md`.
+- `lean/planar`: the 25-, 27- and 29-vertex planar witnesses of the paper *Planar Counterexamples to the Li–Li Conjecture*, each with a finite binary code that beats the exact fractional routing rate on a planar supply graph, and in `lean/planar/treewidth` a proof of Theorem 2 of that paper on the least treewidth for a linear coding gain; see `lean/planar/README.md`.
 
-The directories `core`, `family`, `extensions` and `V2` are Lake projects pinned to Lean 4.34.1 and Mathlib; `family` and `V2` depend on `core`, and `extensions` on `family`. `compact` is standalone: plain Lean files pinned to Lean 4.19.0, without Mathlib, checked by one script per instance. `planar` is standalone in the same way, pinned to Lean 4.35.0, with one script per directory. To build and audit everything:
+The directories `core`, `family`, `extensions` and `V2` are Lake projects pinned to Lean 4.34.1 and Mathlib; `family` and `V2` depend on `core`, and `extensions` on `family`. `compact` is standalone: plain Lean files pinned to Lean 4.19.0, without Mathlib, checked by one script per instance. `planar` is standalone in the same way, pinned to Lean 4.35.0, with one script per directory; the treewidth-two direction in `planar/treewidth` also needs a pinned Mathlib build, as its README describes. To build and audit everything:
 
 ```
 cd lean/core       && lake exe cache get && lake build && lake exe verify
@@ -18,7 +18,7 @@ cd ../extensions   && lake exe cache get && lake build Further FurtherAudit
 for f in AuditFurther AuditExactRegions AuditPaperCoverage; do lake env lean $f.lean; done
 cd ../V2           && lake exe cache get && lake build
 cd ../compact      && bash vertex15/check-kernel.sh && bash vertex21/check-kernel.sh && bash vertex22/check-kernel.sh
-cd ../planar       && (cd vertex25 && sh check.sh) && (cd fans && sh check.sh)
+cd ../planar       && (cd vertex25 && sh check.sh) && (cd fans && sh check.sh) && (cd treewidth && sh check.sh positive)
 ```
 
 Every audit prints its declaration counts and confirms that the proofs depend only on Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`). The explicit witnesses in `lean/V2` are not covered by these audits: their large finite data checks use `native_decide`, as described in `lean/V2/README.md`. The compact witnesses in `lean/compact` print their own axiom reports, which contain only the standard axioms; they do not use native evaluation. The same holds for the planar witnesses in `lean/planar`.

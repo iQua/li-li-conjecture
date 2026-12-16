@@ -3,7 +3,8 @@
 This directory contains Lean 4 certificates for the three finite
 separations in the paper *Planar Counterexamples to the Li–Li Conjecture*.
 Every supply graph is planar. Each edge has one capacity shared between
-both directions.
+both directions. The directory `treewidth` contains a proof of Theorem 2
+of the same paper, described below.
 
 | Instance | Files | Vertices | Edges | Messages | Exact fractional routing rate | Achievable finite coding rate |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
@@ -34,18 +35,50 @@ across one tight cut. This gives coding capacity at most one. The cut
 is at vertex 3 in G₃ and F₃, which is C₁ in the paper, and at vertex 16
 in J, which is F₇.
 
+## Treewidth threshold
+
+Theorem 2 of the paper says that three is the least treewidth of a supply
+graph on which fixed-schedule zero-error linear coding can beat fractional
+routing. The directory `treewidth` proves both directions.
+
+- `treewidth/converse` takes any tree decomposition with bags of size at
+  most three and any causal linear code over a field, with an arbitrary
+  zero-error decoder. It returns a fractional routing with the same rate
+  for every session within the same shared capacities. The proof follows
+  Appendix A of the paper and uses Mathlib. The theorem is
+  `WidthTwoV2.width_two_linear_rates_route`.
+- `treewidth/positive` checks the bipartite graph of Corollary 9, with 374
+  vertices, 574 unit edges and 120 distinct terminal leaves. Its treewidth
+  is exactly three. A code delivers 2,044 symbols per demand in 2,053
+  rounds over every field, and the routing optimum is 227/228. A connected
+  rotation system with 202 faces certifies a spherical embedding. This
+  part needs no Mathlib. The theorem is
+  `ThreeFansUnit.Bipartite374.planar_positive_with_routing_attainment`.
+
+The converse concerns linear encoding only. See `treewidth/README.md` for
+details and for the pinned Mathlib commit.
+
 ## Reproduce
 
 Use Lean 4.35.0, pinned in `lean-toolchain`. No Mathlib is required
-for these certificates. From this directory:
+for the three finite certificates. From this directory:
 
 ```sh
 (cd vertex25 && sh check.sh)
 (cd fans && sh check.sh)
 ```
 
+For Theorem 2, the second command needs a built Mathlib at the commit
+named in `treewidth/README.md`:
+
+```sh
+(cd treewidth && sh check.sh positive)
+(cd treewidth && MATHLIB_ROOT=/path/to/pinned/mathlib sh check.sh converse)
+```
+
 Each script compiles the modules from source in a fresh temporary
-directory with warnings treated as errors. The top-level declarations are:
+directory with warnings treated as errors. The top-level declarations
+of the three finite certificates are:
 
 - `ThreeFans.Witness25.gap`, `ThreeFans.Witness25.routing_attainment` and
   `ThreeFans.Witness25.coding_upper`
@@ -75,4 +108,5 @@ for reference. Lean does not read these files.
 
 The geometric meaning of the integer drawing tests, the specialization
 to real flows, the passage to suprema and the two infinite families are
-mathematical arguments in the paper.
+mathematical arguments in the paper. So is the topological reading of the
+rotation system in `treewidth/positive`.

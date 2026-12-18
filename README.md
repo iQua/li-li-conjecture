@@ -6,7 +6,7 @@ This repository contains the Lean 4 proofs accompanying the paper *Network Codin
 - `lean/family`: the seed instance and its finite separation, tensor amplification, colored covers, even subdivision, and the two main theorems.
 - `lean/extensions`: the exact finite-block region and the near-linear-girth family.
 - `lean/V2`: the explicit 574-, 174- and 165-vertex witnesses, with their codes, routing certificates, exact routing optima and coding capacities; see `lean/V2/README.md`.
-- `lean/compact`: three compact 15-, 21- and 22-vertex witnesses, each with a finite binary code that beats the exact fractional routing rate; see `lean/compact/README.md`.
+- `lean/compact`: three compact 15-, 21- and 22-vertex witnesses and a 24-vertex witness with three sessions on six distinct terminals, each with a finite binary code that beats the exact fractional routing rate; see `lean/compact/README.md`.
 - `lean/planar`: the 25-, 27- and 29-vertex planar witnesses of the paper *Planar Counterexamples to the Li–Li Conjecture*, each with a finite binary code that beats the exact fractional routing rate on a planar supply graph, and in `lean/planar/treewidth` a proof of Theorem 2 of that paper on the least treewidth for a linear coding gain; see `lean/planar/README.md`.
 
 The directories `core`, `family`, `extensions` and `V2` are Lake projects pinned to Lean 4.34.1 and Mathlib; `family` and `V2` depend on `core`, and `extensions` on `family`. `compact` is standalone: plain Lean files pinned to Lean 4.19.0, without Mathlib, checked by one script per instance. `planar` is standalone in the same way, pinned to Lean 4.35.0, with one script per directory; the treewidth-two direction in `planar/treewidth` also needs a pinned Mathlib build, as its README describes. To build and audit everything:
@@ -17,7 +17,7 @@ cd ../family       && lake exe cache get && lake build && lake exe audit_general
 cd ../extensions   && lake exe cache get && lake build Further FurtherAudit
 for f in AuditFurther AuditExactRegions AuditPaperCoverage; do lake env lean $f.lean; done
 cd ../V2           && lake exe cache get && lake build
-cd ../compact      && bash vertex15/check-kernel.sh && bash vertex21/check-kernel.sh && bash vertex22/check-kernel.sh
+cd ../compact      && bash vertex15/check-kernel.sh && bash vertex21/check-kernel.sh && bash vertex22/check-kernel.sh && bash terminal6/check-kernel.sh
 cd ../planar       && (cd vertex25 && sh check.sh) && (cd fans && sh check.sh) && (cd treewidth && sh check.sh positive)
 ```
 

@@ -1,9 +1,10 @@
 # Compact finite witnesses
 
-This directory contains independent Lean 4 certificates for four finite
+This directory contains independent Lean 4 certificates for six finite
 coding-versus-routing separations in undirected multiple unicast.
-Each edge has one capacity shared between both directions. It is one unit
-in the first three instances and an integer of at most three in the last.
+Each edge has one capacity shared between both directions. All edges have
+unit capacity except in the six-terminal instance, where the capacities
+are integers of at most three.
 
 | Instance | Edges | Demands | Exact fractional routing rate | Achievable finite coding rate |
 | --- | ---: | ---: | ---: | ---: |
@@ -11,6 +12,8 @@ in the first three instances and an integer of at most three in the last.
 | 21 vertices | 38 | 9 | 59/61 | 828/856 |
 | 22 vertices | 39 | 9 | 45/47 | 766/800 |
 | 24 vertices, six terminals | 44 | 3 | 82/21 | 7896/2021 = 168/43 |
+| [142 vertices, maximum degree 3](subcubic/) | 191 | 11 | 27/28 | 3242/3362 |
+| [344 vertices, maximum degree 3](subcubic/) | 472 | 22 | 27/28 | 1621/1681 |
 
 The top-level theorems check that the code and routing proof use the same
 instance. They check local decoding, causal scheduling, shared-edge capacity,
@@ -23,6 +26,12 @@ of size 1, 4 or 6 from site v is the edge (v, v+d) if v+d ≤ 14 and the
 demand from v+d−15 to v otherwise. Its top-level theorem also checks that
 the edges and demands are exactly those of the rule, and
 `FifteenSchedule.k33_subdivision` checks a subdivision of K(3,3) in it.
+
+The [142- and 344-vertex graphs](subcubic/) realize the 15-site network
+with a distinct leaf for every source and sink. Every other vertex has
+degree three. A frame takes two rounds on the 142-vertex graph. The
+344-vertex graph assigns separate edges to the two coordinates, so a
+frame takes one round.
 
 The 24-vertex instance has three demands on six distinct terminals:
 i→a′, a→i′ and S→T. Each demand sends four streams of 1,974 bits, and all
@@ -51,6 +60,7 @@ bash vertex15/check-kernel.sh
 bash vertex21/check-kernel.sh
 bash vertex22/check-kernel.sh
 bash terminal6/check-kernel.sh
+bash subcubic/check-kernel.sh
 ```
 
 Each script compiles the relevant modules from source in a fresh temporary
@@ -60,11 +70,17 @@ directory at trust level zero. The top-level declarations are:
 - `TwentyOneKernel.strict_binary_coding_over_routing`
 - `TwentyTwoKernel.strict_binary_coding_over_routing`
 - `SixTerminal.strict_binary_coding_over_routing`
+- `Subcubic.strict_binary_coding_over_routing_142`
+- `Subcubic.strict_binary_coding_over_routing_344`
 
 The top-level axiom reports contain only the standard Lean axioms
 `propext`, `Classical.choice`, and `Quot.sound`. The finite comparisons
 do not depend on native evaluation.
 
-The Python checks run with `python3 terminal6/check6.py` (Python 3.9 or
+For the two degree-three graphs, `python3 -B subcubic/verify.py` checks
+the construction and `python3 -B subcubic/generate.py` checks that the
+Lean data files agree with it. Both use only the Python 3.9+ standard library.
+
+The six-terminal Python checks run with `python3 terminal6/check6.py` (Python 3.9 or
 later, standard library; the linear-programming step needs numpy and scipy
 and is skipped without them).

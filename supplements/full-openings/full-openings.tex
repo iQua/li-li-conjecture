@@ -1,0 +1,400 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=1in,footskip=30pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\hypersetup{pdftitle={Full Openings on at Most Fifteen Sites},pdfauthor={},
+  pdfsubject={Supplement to Small Counterexamples to the Li-Li Conjecture}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\F}{\mathbb F}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\DeclareMathOperator{\cone}{cone}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 3pt}
+\setlength{\abovedisplayshortskip}{4pt plus 2pt}
+\setlength{\belowdisplayshortskip}{5pt plus 1pt}
+\setlength{\textfloatsep}{13pt plus 2pt minus 3pt}
+\widowpenalty=5000
+\clubpenalty=5000
+\setlength{\abovecaptionskip}{4pt}
+\setlength{\intextsep}{10pt plus 2pt minus 2pt}
+\raggedbottom
+
+\begin{document}
+\begin{center}
+  {\LARGE\bfseries Full Openings on at Most Fifteen Sites\par}
+  \vspace{9pt}
+  {\normalsize Supplement to \emph{Small Counterexamples to the Li--Li Conjecture}\par}
+\end{center}
+
+\begin{abstract}
+We consider undirected multiple-unicast networks obtained by opening a circle of
+steps with translation-invariant multiplicities. If a single forward pass recovers
+all wrapping inputs over a finite alphabet, then fractional routing achieves rate
+one on at most fourteen sites. The bound is sharp. At fifteen sites we classify
+all nonempty sets of distinct steps. Exactly sixteen sets admit full recovery
+without unit routing, and we determine the two rates for each of them.
+\end{abstract}
+
+\section{Introduction}\label{sec:threshold}
+The 15-vertex example of Zhang, Li and Li~\cite{zll} recovers all messages in a single
+forward pass. Jung~\cite{jung} tested triples of step lengths for the fixed ternary
+matrix of~\cite[Remark~2]{zll}. We allow any number of steps and arbitrary local maps,
+which may be nonlinear and may vary from site to site.
+
+\paragraph{Model.}
+On a circle of $n$ sites put $w_d$ parallel arcs from $j$ to $j+d\bmod n$ for every $j$ and $1\le d<n$. Each width $w_d$ is a nonnegative integer, constant across the sites. Cut the circle just before site 0. Each arc with $j+d<n$ gives an undirected link of unit capacity shared by both directions. Each remaining arc is a \emph{wrap} and gives an independent demand from its head $j+d-n$ to its tail $j$. Write
+\[
+                       W=\sum_d w_d,\qquad K=\sum_d d w_d .
+\]
+A \emph{full opening} uses a common finite alphabet of size $Q\ge2$. Visit the sites once in increasing order. Each site maps its $W$ incoming letters to its $W$ outgoing letters. These maps may differ and may be nonlinear. For every tuple of the $K$ letters placed at the heads of the wraps, each wrap's tail must reproduce its own letter.
+
+\begin{theorem}\label{thm:threshold}
+For $n\le14$, a full opening implies a fractional routing of rate one using only increasing steps. At $n=15$ the step set $\{1,4,6\}$ of~\cite[Theorem~1]{zll} gives a full opening with routing rate $27/28$.
+\end{theorem}
+
+\begin{theorem}\label{thm:sets}
+At $n=15$ take a nonempty set $D$ of distinct steps, each of width one. Exactly $1{,}751$ of the $16{,}383$ sets admit a full opening over some finite alphabet. Of these, $1{,}735$ admit unit routing. The other sixteen are precisely
+\[
+ D=\{1,4,6\}\,\cup\!\bigcup_{d\in A}\{d,15-d\},
+       \qquad A\subseteq\{2,3,5,7\}.
+\]
+For these sixteen the coding supremum is one and the routing rate is $(54+T)/(56+T)$, where
+\[
+             T=\sum_{d\in A}c_d,\qquad
+             (c_2,c_3,c_5,c_7)=(36,48,50,52).
+\]
+\end{theorem}
+
+Thus the original triple is the unique maximizer of the gain among full unit-width openings at 15 sites. Of the $\binom{14}{3}=364$ triples, 50 admit a full opening. Among these 50, exactly $\{1,4,6\}$ has a gap. Our restriction is exact recovery of all paired letters in one pass. The results leave open the minimum size of a counterexample for interactive protocols or for codes below full rate. For other restrictions on general protocols see~\cite{transcript,minor}.
+
+\paragraph{From letters to bits.}
+With a fixed schedule and one bit per link per round, every full opening with $W>0$ has binary coding supremum one. Run $b$ copies of its local maps in parallel. Each demand can encode $\lfloor b\log_2 Q\rfloor$ bits as $b$ letters, and each nonwrapping arc can send its $b$ letters in $\lceil b\log_2 Q\rceil$ rounds. For batch $a=0,\ldots,N-1$, let site $j$ transmit in frame $a+j$. All its nonlocal inputs have arrived by that frame. This gives the rate
+\[
+          \frac{N}{N+n-1}\,
+          \frac{\lfloor b\log_2 Q\rfloor}{\lceil b\log_2 Q\rceil}.
+\]
+A link sends only forward, one batch per frame. Let $N$ and $b$ grow. The cut at zero has $W$ outgoing demands and $W$ incident links, proving the upper bound.
+
+\paragraph{Verification.} The two proofs combine mathematical arguments with finite certificates checked by exact integer and rational arithmetic. The certificates give orders, entropy inequalities, pattern decompositions and paths. The separate Lean development covers the three-step family.
+
+\subsection{From paths to partitions}
+A pattern is a vector $x$ of nonnegative integers with $\sum_d d x_d=n$. Write $w=(w_1,\ldots,w_{n-1})$. The key test for unit routing is
+\begin{equation}\label{eq:cone}
+                   w\in\cone\{x:x\text{ is a pattern}\}.
+\end{equation}
+Indeed, close a path by its wrapping arc. Every prefix has exactly as much crossing capacity as crossing demand. A unit flow must saturate every crossing without any backward traversal. Thus every positive path, once closed, goes once around the circle. Summing its pattern with the path weight gives $nw$ over all paths, proving necessity.
+
+Conversely arrange each pattern's steps in any order and use every translate with the pattern's coefficient. A step of length $d$ then has load $w_d$ at every site, including the wraps. Opening each cycle at its unique wrap gives the routing after splitting equally among parallel demands. A rational representation exists whenever~\eqref{eq:cone} holds, by restricting to independent positive columns. Clear denominators by $b$, assign the $b$ bit positions of every arc to the resulting integral cycles, and copy each bit around its cycle. This gives a full opening over $\{0,1\}^b$.
+
+Can a full opening exist outside the pattern cone? Section~\ref{app:small} proves that full openings satisfy every inequality defining~\eqref{eq:cone} through fourteen sites. Section~\ref{app:fifteen} identifies exactly where this argument fails at fifteen and proves Theorem~\ref{thm:sets}.
+
+\section{The threshold for full openings}\label{app:small}
+We prove Theorem~\ref{thm:threshold} by reducing the infinitely many possible widths to a finite set of inequalities.
+
+\subsection{The information on a cut}
+Close the diagram by reconnecting each wrap. There are exactly $Q^K$ consistent assignments of letters to all wires. Prescribing the wraps determines every other letter by forward evaluation, and every prescription works. A cut just before any site stores, for each type $d$, the next $d$ bundles to arrive. These $K$ letters also determine an assignment by one sweep. Thus every such cut ranges over the full Cartesian product. For uniformly random assignments these entries are independent and uniform. Each local update takes one cut bijectively to the next and leaves the unprocessed entries unchanged up to order. Consequently every local map is bijective, including on inputs that might at first seem unreachable.
+
+\subsection{A finite set of price tests}
+Call a vector valid if it is nonnegative on every pattern.
+\begin{lemma}\label{lem:rays}
+For nonnegative $w$, condition~\eqref{eq:cone} is equivalent to $t\cdot w\ge0$ for every $t\in\R^{n-1}$ satisfying the following conditions for $1\le i<n$ and all positive triples with $i+j+k=n$.
+\begin{equation}\label{eq:rays}
+ t_{n-i}=-t_i,\qquad t_i+t_j+t_k\ge0 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Conditions~\eqref{eq:rays} give $t_{i+j}\le t_i+t_j$ for $i+j<n$. Combining all but one part of a pattern proves validity.
+
+Conversely take any valid $p$. Minimize the sum of the coordinates among valid $t\le p$. This feasible set is compact, since the two-part patterns force $t_i\ge-t_{n-i}\ge-p_{n-i}$. In a minimizer every coordinate occurs in a tight pattern, since the list is finite and otherwise that coordinate could be decreased. Replacing a part $i+j<n$ of a tight pattern by $i,j$ proves subadditivity. Now take a tight pattern containing $i$ and merge all its other parts. This gives $0\le t_i+t_{n-i}\le0$. The three-part inequalities follow from validity. Hence the tests in~\eqref{eq:rays} imply $p\cdot w\ge t\cdot w\ge0$ for every valid $p$. Separation for a finitely generated cone proves~\eqref{eq:cone}.
+\end{proof}
+
+\subsection{Enumeration of the 100 rays}
+For $n=1$ there are no demands. For $n=2$ the pattern $(2)$ generates all nonnegative widths. Let $n\ge3$. Antisymmetry leaves $s=\lfloor(n-1)/2\rfloor$ coordinates. Subadditivity gives $-(n-j)t_1\le t_j\le jt_1$, so $t_1\ge0$ with equality only at zero. The slice $t_1=1$ is bounded. At each vertex at least $s-1$ independent triple constraints are tight, since otherwise a perturbation in either direction within the slice would preserve all tight equalities.
+
+For each $n$ from 3 to 14 take all unordered positive triples summing to $n$, allowing repetitions. For each choice of $s-1$ distinct constraint normals form the vector of signed maximal minors. The empty minor is one. Discard zero vectors, retain the signs satisfying all inequalities, divide by the greatest common divisor and remove duplicates. This gives the 100 rays in Table~\ref{tab:rays}.
+
+\begin{table}[!ht]
+\centering
+\caption{Extreme rays of~\eqref{eq:rays} grouped by the proof of $t\cdot w\ge0$.}
+\label{tab:rays}
+\small
+\setlength{\tabcolsep}{9pt}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Period & Rays & One order & Entropy & Streams\\
+\midrule
+3--8 & 14 & 14 & 0 & 0\\
+9 & 8 & 6 & 2 & 0\\
+10 & 7 & 7 & 0 & 0\\
+11 & 13 & 9 & 4 & 0\\
+12 & 15 & 9 & 4 & 2\\
+13 & 24 & 12 & 12 & 0\\
+14 & 19 & 15 & 4 & 0\\
+\midrule
+Total & 100 & 72 & 26 & 2\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Orders and reductions}\label{sec:certs}
+\emph{One order.}
+Fix a site order. Let $b_d$ count type-$d$ bundles whose heads precede their tails. These backward bundles determine the assignment by evaluation in order, so $\sum_d b_dw_d\ge K$. For 72 rays some order gives $(b_d-d)_d$ equal to a positive multiple of the ray.
+
+\emph{Splitting a delay.}
+For each remaining ray, if $t_d=t_i+t_{d-i}$ with $0<i<d$, replace every type-$d$ wire by two successive wires of lengths $i,d-i$. Allocate separate coordinates at the relay to copy these letters. The assignment count, $K$ and $t\cdot w$ are unchanged. The $Q^K$ assignments still fill each cut, so the new diagram also admits a full opening. Iterate on the strictly shorter lengths. Let $D$ be the set of lengths having no such split. We allow width zero at any of these lengths.
+
+\begin{lemma}\label{lem:strip}
+Suppose $n\ge5$, $n-2\in D$, $2\notin D$, and $t_{n-2}=-2t_1$. Write $h=w_{n-2}$. One can remove type $n-2$ and reduce $w_1$ by $2h$, preserving the full opening property and $t\cdot w$.
+\end{lemma}
+\begin{proof}
+Let $A_j$ be the long bundle of type $n-2$ arriving at $j$. It is also the long output of $j+2$. Let $U_j$ be the unit-step bundle leaving $j$. On the cut just after $j$, $A_j$ is determined by the outputs at $j$ by inversion. It is also determined by cut entries arriving at $j+1,j+2$ by forward evaluation. These two sublists intersect exactly in $U_j$ because delay two is absent. On a product, a variable determined separately by two sublists is determined by their intersection. Indeed any two tuples agreeing on the intersection can be joined by a tuple taking the first sublist of one and the second of the other.
+
+The same cut shows that $U_j$ also determines $A_{j-1}$. This bundle is the long output at $j+1$, hence is determined by entries arriving there. Inverting the gates at $j$ and $j-1$ in that order also determines it from cut entries emitted at $j-1$ or $j$. Again the only common bundle is $U_j$. On the cut before $j-1$, the two bundles $A_{j-1},A_j$ are independent and uniform. Thus $w_1\ge2h$ and each fiber of the map from $U_j$ to this pair has size $Q^{w_1-2h}$.
+
+Fix all the $A$'s to their values in one consistent assignment. On the cut after $j$ the type-$(n-2)$ queue contains all of them except $A_{j-1},A_j$. The allowed cut tuples therefore consist of the fixed queue, exactly one fiber for $U_j$, and a full product for the other entries. Relabel the fiber at each site by $w_1-2h$ letters. Every restricted local map is a bijection between successive restricted cuts and still acts only on its incident letters. This gives the claimed smaller full opening. The two deleted contributions to $t\cdot w$ cancel.
+\end{proof}
+We use this lemma once at $n=11$ and twice at $n=13$. Below, $D,w,W,K$ refer to the reduced diagram.
+
+\subsection{Twenty-six entropy certificates}
+Use entropy in base $Q$ and the uniform distribution on closed assignments. Let $Z_j$ be the joint record of all incident wires at $j$. Either its incoming or its outgoing tuple determines the record, so $H(Z_j)=W$. For a set of sites $A$ define $F(A)$ as the average joint entropy of the records at $a+\epsilon A$, over all shifts $a$ and both signs $\epsilon=\pm1$. For a set of nonzero offsets $A$, let $G(A)$ be the average entropy of all wires joining $a$ and $a+\epsilon A$, including both directions. The averaging requires no symmetry of the gates.
+
+Both functions are monotone and submodular. The first is unchanged by shifts and reflections, the second by negation of offsets. We have
+\[
+ F(\varnothing)=0,\qquad F(\{j\})=W,\qquad F(\Z/n\Z)=K.
+\]
+For $G$ discard offsets outside $D\cup(-D)$. If the remaining set contains $D$ or $-D$, the value is $W$ since the wires include an entire side of the root. If the set is disjoint from $-D$, the value is the sum of the selected $w_d$ for $d\in D$. If it is disjoint from $D$, sum $w_{n-d}$ for the selected offsets $d\in-D$. These last rules use independence within a side. An offset in the intersection of the two sides represents both bundles.
+
+For $0\notin A$, two further nonnegative expressions are
+\begin{align}
+ C(A)&=F(A)+\sum_{d\in D\setminus A}w_d-F(A\cup\{0\}),\label{eq:entc}\\
+ J(A)&=F(A)+W-G(A)-F(A\cup\{0\}).\label{eq:entj}
+\end{align}
+For~\eqref{eq:entc}, the selected records already give the wires indexed by $D\cap A$ on one side of the root. The missing wires on that side complete its record. Reflection exchanges the side used. For~\eqref{eq:entj}, the wires joining the root and the selected sites are functions of each of the two records separately, so their entropy lower bounds the mutual information.
+
+Following the entropy method for network coding~\cite{transcript}, we express $\sum_{d\in D}t_dw_d$ as a positive rational combination of the inequalities in Table~\ref{tab:tags}. For example, take the nine-site ray
+\[
+                t=(2,4,6,-1,1,-6,-4,-2).
+\]
+The price-preserving splits $2=1+1$, $3=1+1+1$, $5=1+4$, $7=1+6$ and $8=4+4$ leave $D=\{1,4,6\}$. The required inequality for the reduced widths is $2w_1-w_4-6w_6\ge0$. It follows from the identity
+\begin{align*}
+   &2J(\{3\})+2C(\{1,4\})+2C(\{1,4,5\})\\
+   &\quad+C(\{1,2,6\})+C(\{1,4,5,6\})\\
+   &\quad+2C(\{1,2,3,6,7\})+2C(\{1,2,3,4,6,7\})\\
+   &\quad+2J(\{1,2,3,4,5,7,8\})+2C(\{1,\ldots,8\})\\
+   &\quad+F(\{0,1,4,5\})+F(\{0,1,5,6\})\\
+   &\quad-F(\{0,1,5\})-F(\{0,1,4,5,6\})\\
+   &\qquad =2w_1-w_4-6w_6 .
+\end{align*}
+The last four terms express submodularity of $F$. Substituting $G(\{3\})=w_6$ and $G(\{1,2,3,4,5,7,8\})=W$ leaves entropy terms that cancel by symmetry. The 26 certificates use 471 inequalities in total.
+
+\begin{table}[!ht]
+\centering
+\caption{Entropy inequalities for $U=F,G$. The last row assumes $B\cap C=\varnothing$.}
+\label{tab:tags}
+\small
+\setlength{\tabcolsep}{9pt}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Property & Nonnegative expression\\
+\midrule
+Recovery & $C(A)$ in~\eqref{eq:entc}\\
+Shared wires & $J(A)$ in~\eqref{eq:entj}\\
+Monotonicity & $U(A\cup B)-U(A)$\\
+              & $G(A)-G(A\cap B)$\\
+Submodularity & $U(A\cup B)+U(A\cup C)-U(A)-U(A\cup B\cup C)$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+\subsection{Two stream inequalities at period twelve}
+Two reduced diagrams remain, with $D=\{1,3,7\}$ or $D=\{1,2,3,7,8\}$. Keep the queues for $d\le3$. For each $d\ge7$ replace the arrivals by arbitrary fresh inputs $X^d_j$ at tick $j$ and observe outputs $Y^d_j$. Repeat the gates with period twelve. For every initial short state and all input streams,
+\begin{equation}\label{eq:stream}
+                       Y^d_{j+12-d}=X^d_j.
+\end{equation}
+Indeed, the window from $j$ to $j+12-d$ uses at most six arrivals of any long type. Each long queue in the original system has at least seven positions. Fullness of the cut before $j$ permits the short state and all the needed fresh values to be embedded together in a closed execution. There the output on the left is precisely the wire arriving at $j$. This argument applies separately to every window.
+
+Group ticks by their residues modulo three. A type-$3$ transmission stays within its group. Short steps of length $1,2$ advance by that many groups. By~\eqref{eq:stream}, the inputs of types $7,8$ must appear as outputs two groups and one group ahead, respectively. Choose a group order as in Table~\ref{tab:orders12}. Fix the initial short state. Of the inputs with $0\le j<3p$, vary only those whose delivery group occurs earlier than their input group in the chosen order. Fix all other inputs, including later ones. Record all short transmissions to earlier groups through tick $3p+4$.
+
+\begin{table}[!ht]
+\centering
+\caption{Varied inputs and recorded letters at period twelve.}
+\label{tab:orders12}
+\small
+\setlength{\tabcolsep}{9pt}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+$D$ & Order & Varied & Record bound\\
+\midrule
+$1,3,7$ & $0,1,2$ & $2p w_7$ & $(p+2)w_1$\\
+$1,2,3,7,8$ & $0,2,1$ & $p(w_7+2w_8)$ & $(p+2)(2w_1+w_2)$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We use the same distinguishability argument as in one-way communication complexity~\cite[Fact~2.7]{oneway}. The record determines the varied inputs. Simulate the groups in order and each group in time order. At each tick all required short transmissions are available from the fixed initial state, the record, an earlier group or that group's own history. Every varied input is already known from an earlier group's output. All its delivery times are at most $3p-1+5=3p+4$. Thus distinct choices of the varied letters produce distinct records. Each residue occurs at most $p+2$ times in the recorded interval. Comparing the two columns of counts, dividing by $p$ and letting $p$ grow proves
+\[
+            w_1-2w_7\ge0,\qquad 2w_1+w_2-w_7-2w_8\ge0
+\]
+in the respective diagrams. These are exactly the remaining ray inequalities.
+
+\emph{Conclusion.}
+The exact enumeration in Table~\ref{tab:rays}, the arguments above and Lemma~\ref{lem:rays} give~\eqref{eq:cone} for every full opening through fourteen sites. At fifteen sites take $w_1=w_4=w_6=1$ and all other widths zero. The ternary code of~\cite[Remark~2]{zll} gives a full opening, and~\cite[Theorem~1]{zll} gives routing rate $27/28$. This proves Theorem~\ref{thm:threshold}.
+
+\section{Step sets at fifteen sites}\label{app:fifteen}
+For a nonempty set $D\subseteq\{1,\ldots,14\}$ of unit-width steps let $D^\circ=\{d\in D:15-d\notin D\}$. We prove Theorem~\ref{thm:sets}. First we decide which sets admit a full opening. We then compute the rates of the sixteen exceptions to unit routing.
+
+\subsection{Enumerating the sets}
+At $n=15$ the enumeration of~\eqref{eq:rays} gives $65$ rays. Each has opposite prices on $d$ and $15-d$. Order prices $b_d-d$ have this property as well, since $b_d+b_{15-d}=15$. Thus the two tests depend only on $D^\circ$. We apply the 65 ray inequalities and 25 order tests to all $2^{14}-1$ nonempty sets. Table~\ref{tab:subsets} gives the resulting partition.
+
+\begin{table}[!ht]
+\centering
+\caption{Unit-width sets at $n=15$. The order and entropy columns count exclusions.}\label{tab:subsets}
+\small
+\setlength{\tabcolsep}{10pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Steps & Unit flow & Order & Entropy & Full with gap\\
+\midrule
+1--2 & 20 & 85 & 0 & 0\\
+3 & 49 & 312 & 2 & 1\\
+4 & 116 & 882 & 3 & 0\\
+5 & 213 & 1,771 & 14 & 4\\
+6 & 299 & 2,692 & 12 & 0\\
+7 & 340 & 3,061 & 25 & 6\\
+8 & 299 & 2,692 & 12 & 0\\
+9 & 213 & 1,771 & 14 & 4\\
+10 & 116 & 882 & 3 & 0\\
+11 & 49 & 312 & 2 & 1\\
+12--14 & 21 & 85 & 0 & 0\\
+\midrule
+Total & 1,735 & 14,545 & 87 & 16\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For $D^\circ=\{1,4,6\}$ use the ternary rule of~\cite[Remark~2]{zll} on these three steps and copy letters around each extra pair. Unit routing fails because the following ray of~\eqref{eq:rays} has dot product $-1$ with the width vector.
+\[
+            (4,8,12,1,5,-6,-2,2,6,-5,-1,-12,-8,-4).
+\]
+
+\subsection{Reducing the 87 outstanding sets to fifteen tests}
+The remaining 87 sets give fifteen distinct values of $D^\circ$. For each such value $B$, consider the largest set with that value,
+\[
+              D_{\max}(B)=\{d\in\{1,\ldots,14\}:15-d\notin B\}.
+\]
+If any set with $D^\circ=B$ has a full opening, adjoining the missing pairs by independent copying gives a full opening on $D_{\max}(B)$. Thus a contradiction for this largest set covers the entire class. This direction of the implication is important because gates may mix the letters on complementary delays with all other letters.
+
+Twelve tests use $D_{\max}(B)$ unchanged. The other three use the following reductions, each preserving the existence of a full opening. Splitting a wire into shorter wires uses the forwarding rule of Section~\ref{sec:certs}. Here we need only preservation of the computation, so there is no price restriction on the split.
+\begin{itemize}
+\item For $B=\{1,3,4,9\}$, split $2$ into $1+1$ and remove delay $13$ by the two-step argument of Lemma~\ref{lem:strip}. This consumes the two extra unit wires. The price condition of that lemma is used only for price preservation. Split $5,7,8,10$ into $1+4,3+4,4+4,1+9$, respectively. The surviving delays $1,3,4,9$ have widths $3,2,5,2$.
+\item For $B=\{1,2,3,6,10\}$ or $\{1,2,3,6,7,10\}$, split $2,3,4$ into unit steps. Split $7$ into $1+6$, $8$ when present into $1+1+6$, and $11$ into $1+10$. The widths at $1,6,10$ become $14,3,2$ or $12,2,2$, respectively.
+\end{itemize}
+
+\subsection{Conditional entropy bounds from full cuts}\label{sec:extra}
+For the fifteen tests we use Table~\ref{tab:tags} with the appropriate fixed widths, together with three further inequalities and one additional evaluation of $G$. As in Section~\ref{app:small}, $W$ and $K$ are recomputed for the widths in use. The arguments are given before averaging. They apply after averaging because rotation preserves all widths, and reflection combined with reversing the arrows replaces each local bijection by its inverse.
+
+\emph{An additional evaluation of $G$.}
+At a root labelled zero, let $O$ and $I$ be the lengths of the selected outgoing and incoming bundles. If both sets are nonempty and $\min O+\min I>15$, all these wires occur together in the cut just before site $\min O$. Indeed every selected outgoing wire is still pending there, and every selected incoming wire has already been emitted at $15-d<\min O$ for $d\in I$. Hence $G$ equals the sum of the selected widths, counting both directions.
+
+\emph{Local recovery.}
+Starting with $A$, repeatedly include a site if all its incoming neighbors or all its outgoing neighbors are present. The records of the resulting set $A^+$ are determined by the original records since every gate is bijective. If $0\in A^+$ put $c=0$. Otherwise let $c$ be the smaller of the missing widths on the two sides of the root after this enlargement. This gives
+\[
+                    F(A)+c-F(A\cup\{0\})\ge0 .
+\]
+
+\clearpage
+\emph{Independent wires.}
+For nonempty $A$ and $i\notin A$ translate $i$ to zero, taking the smallest and largest residues of $A-i$ to be $a,b$ in $\{1,\ldots,14\}$. Consider the outgoing bundles at $i$ of length $d>b$ and the incoming bundles of length $d$ with $15-d<a$. All are on the cut before $a$, and none is read by any site from $a$ through $b$. These records depend only on the other cut entries, so the selected bundles are jointly independent of the records in $A$. The resulting inequality is
+\[
+          F(A\cup\{i\})-F(A)\ \ge\
+          \sum_{d>b}w_d+\sum_{15-d<a}w_d.
+\]
+
+\emph{A shared bundle.}
+Call an order \emph{tight} if its backward bundles have total width $K$. They determine every assignment and therefore form a full product. A cyclic shift of the order preserves this count because each site has equal incoming and outgoing width. Suppose there is a bundle from $i$ to $j$ of width $u>0$ and, in cyclic order, all of $A$ lies strictly between $i$ and $j$ in a tight order. Rotate the order to put $i$ last. The bundle is now backward and only read at $j$, after all sites in $A$. The other backward entries determine the records in $A$ without it. The bundle is thus independent of these records and is known separately at both endpoints. Conditional mutual information gives, with $Ai=A\cup\{i\}$ and similarly for $Aj,Aij$,
+\begin{equation}\label{eq:conditional}
+ F(Ai)+F(Aj)-F(A)-F(Aij)\ge u.
+\end{equation}
+For the reflected labels use the reflected order in reverse. The same backward count and the same interval condition hold with the two endpoints interchanged.
+
+\emph{Excluding the remaining sets.}
+For each of the fifteen values of $B$, we form a positive rational combination of these inequalities and those in Table~\ref{tab:tags}. For every use of~\eqref{eq:conditional}, we check that the order is tight and that $A$ lies in the required interval. When both orientations qualify we use the larger width. All entropy terms cancel, leaving a strictly negative constant. Table~\ref{tab:cases} gives the number of inequalities and the resulting constant for each $B$. Since every summand is nonnegative under a full opening, these fifteen contradictions exclude all 87 sets.
+
+The certificates for the $1{,}735$ routable sets give pattern decompositions of denominator at most 210. Together with the sixteen sets having $D^\circ=\{1,4,6\}$, this accounts for every nonempty set and proves the classification in Theorem~\ref{thm:sets}.
+
+\begin{table}[!ht]
+\centering
+\caption{Entropy tests at $n=15$. Each $B=D^\circ$ has $2^{7-|B|}$ choices of complementary pairs. The last column gives the sum after cancellation.}
+\label{tab:cases}
+\small
+\setlength{\tabcolsep}{10pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+$B$ & Sets & Inequalities & Sum \\
+\midrule
+$\{2,3,7\}$ & 16 & 150 & $-1/8$ \\
+$\{2,5,6\}$ & 16 & 28 & $-1$ \\
+$\{1,3,4,9\}$ & 8 & 287 & $-1$ \\
+$\{1,3,5,8\}$ & 8 & 59 & $-1$ \\
+$\{1,4,6,7\}$ & 8 & 48 & $-1$ \\
+$\{1,2,3,6,10\}$ & 4 & 25 & $-1$ \\
+$\{1,2,3,7,9\}$ & 4 & 16 & $-1$ \\
+$\{1,2,4,7,10\}$ & 4 & 49 & $-1$ \\
+$\{1,3,4,7,9\}$ & 4 & 92 & $-1/2$ \\
+$\{2,3,4,7,9\}$ & 4 & 27 & $-1$ \\
+$\{3,4,5,6,8\}$ & 4 & 143 & $-1/2$ \\
+$\{1,2,3,6,7,10\}$ & 2 & 25 & $-1$ \\
+$\{1,2,3,6,8,11\}$ & 2 & 27 & $-1/2$ \\
+$\{2,3,4,5,8,9\}$ & 2 & 626 & $-1$ \\
+$\{1,2,3,5,6,8,11\}$ & 1 & 480 & $-1$ \\
+\midrule
+Total & 87 & 2,082 & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{A shorter check for three steps.}
+Of the 364 triples, 49 admit a decomposition into patterns and 14 orders exclude 312 others. Only $\{2,3,7\}$ and $\{2,5,6\}$ remain apart from the known example. Applying $C$ and ordinary submodularity of $F$ directly to those triples gives contradictions $-1/4$ and $-1$ in 100 and 28 rows, respectively. This check is independent of the enlarged-set reductions.
+
+\clearpage
+\subsection{Rates of the sixteen exceptional sets}
+A complementary pair $d,15-d$ adds a link and a demand together on each pair of sites of displacement $d$ or $15-d$. Write $G_5$ for the graph with steps $1,4,6$ and give its edges prices $1,2,2$, respectively. The total edge price is 54 and the sum of demand distances is 56. Give each new link the old shortest-path price of its endpoints. For displacements $0,\ldots,14$ these prices in $G_5$ are
+\[
+  (\delta_0,\ldots,\delta_{14})=(0,1,2,3,2,3,2,3,4,5,4,5,4,5,6).
+\]
+The listed prices satisfy the triangle inequalities, and increasing paths attain them. No price distance changes, since each new link can be replaced by an old path of equal price. The two price totals both increase by
+\[
+                 c_d=(15-d)\delta_d+d\delta_{15-d}
+\]
+for each chosen complementary pair. This gives $R\le(54+T)/(56+T)$ with $T$ as in Theorem~\ref{thm:sets}.
+
+For the reverse inequality we use a finite property of $G_5$. For each $u<v$, put $p=\delta_{v-u}$. We can send $p$ units to each original demand using capacity $p$ on each original edge and just two extra units on $\{u,v\}$.
+
+Reflection and path reversal reduce the 105 pairs to the 56 with $u+v\le14$. The certificates give $1{,}429$ weighted paths for these representatives. Summing by demand and by undirected edge verifies all the amounts and loads. For instance, for $\{u,v\}=\{0,2\}$ we have $p=2$. In the corresponding flow the two paths
+\[
+               0,2,8,14 \qquad\text{and}\qquad 0,2,3,9
+\]
+each use one unit of the new edge. The other unit for each of these two demands follows $0,6,12,13,14$ and $0,4,5,9$, respectively. All remaining demands use only original edges.
+
+Scale capacities by $56+T$. Start with a flow of 54 units per demand at capacity 56 on the original graph, as in~\cite[Table~II]{zll}. For each new link, superimpose the preceding flow for its endpoints. Every old demand now receives $54+T$, and each old edge carries $56+T$. A new link carries two units, leaving $54+T$ for its own direct demand. This proves equality.
+
+For example, adding $2$ and $13$ gives thirteen new links of price two and two of price five. Thus $T=36$. At capacity 92 the eleven original demands each receive 90 units, and every new link carries 90 units for its own demand in addition to the two units above. The resulting rate is $45/46$.
+
+Run the original binary code and send the extra messages directly to see that coding approaches one. At site zero each new incident edge adds one outgoing demand, so the cut bound is unchanged. This completes the proof of Theorem~\ref{thm:sets}.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{zll} X. Zhang, B. Li, and Z. Li, \emph{Small Counterexamples to the Li--Li Conjecture: Fifteen Vertices and Six Terminals}, \href{https://arxiv.org/abs/2612.32008v1}{arXiv:2612.32008v1}, 2026.
+\bibitem{jung} H.~C. Jung, ``The circulant-line family behind the fifteen-vertex Li--Li counterexample: Exact routing threshold, unique $22/23$ bound optimum, and fixed-code minimality,'' Zenodo, ver.~1.0.1, Dec.~25, 2026, \href{https://doi.org/10.5281/zenodo.25618386}{doi:10.5281/zenodo.25618386}.
+\bibitem{transcript} S.~Liu, Z.~Li, and B.~Li, ``A transcript inequality and a contraction bound for undirected multiple-unicast networks,'' 2026, \href{https://arxiv.org/abs/2612.30597}{arXiv:2612.30597}.
+\bibitem{minor} S.~Liu, Z.~Li, and B.~Li, ``A graph minor characterization of coding advantage in undirected multiple-unicast networks,'' 2026, \href{https://arxiv.org/abs/2612.33547}{arXiv:2612.33547}.
+\bibitem{oneway} H.~Klauck, ``One-way communication complexity and the Neciporuk lower bound on formula size,'' 2004, \href{https://arxiv.org/abs/cs/0111062v2}{arXiv:cs/0111062v2}.
+\end{thebibliography}
+\end{document}

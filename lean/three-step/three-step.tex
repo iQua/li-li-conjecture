@@ -1,0 +1,342 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,footskip=30pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\hypersetup{pdftitle={Exact Rates for Three-Step Circulant-Line Networks},pdfauthor={},
+  pdfsubject={Supplement to Small Counterexamples to the Li-Li Conjecture}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\F}{\mathbb F}
+\newcommand{\word}[1]{\mathsf{#1}}
+\newcommand{\negx}{\overline{\word{X}}}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 3pt}
+\setlength{\abovedisplayshortskip}{4pt plus 2pt}
+\setlength{\belowdisplayshortskip}{5pt plus 1pt}
+\setlength{\textfloatsep}{13pt plus 2pt minus 3pt}
+\setlength{\intextsep}{12pt plus 2pt minus 3pt}
+\widowpenalty=5000
+\clubpenalty=5000
+\raggedbottom
+
+\begin{document}
+\begin{center}
+  {\LARGE\bfseries Exact Rates for Three-Step Circulant-Line Networks\par}
+  \vspace{9pt}
+  {\normalsize Supplement to \emph{Small Counterexamples to the Li--Li Conjecture}\par}
+\end{center}
+
+\begin{abstract}
+We determine the exact routing and coding rates for the three-step family containing
+the 15-vertex counterexample to the Li--Li conjecture. We construct fractional
+routings that attain the known upper bound for every parameter. The minimum routing
+rate is $22/23$, attained only at 21 vertices. We also determine the least common
+denominator of an optimal routing. A single local coding rule recovers all messages
+throughout the family and gives a binary coding supremum of one.
+\end{abstract}
+
+\section{The three-step family}\label{sec:family}
+
+The 15-vertex network of Zhang, Li and Li~\cite{zll} has steps of lengths $1,4,6$.
+For an integer $m\ge3$, put $n=3m$ and let $G_m$ have vertices $0,\ldots,n-1$
+and step lengths
+\[
+                X=1,\qquad L=m-1,\qquad H=m+1.
+\]
+A step of length $d$ at $j$ gives an undirected edge $\{j,j+d\}$ if $j+d<n$.
+Otherwise it gives an independent demand from $j+d-n$ to $j$. Each edge has unit
+capacity shared by the two directions. There are $7m-1$ edges and $2m+1$ demands.
+A routing splits each demand among paths. In a binary code each edge transmits at
+most one bit per round in a direction fixed in advance. A vertex can use its own
+messages and bits received in earlier rounds. The rate is the number of bits
+delivered per demand divided by the number of rounds.
+
+Jung~\cite{jung} derived a routing upper bound for $m\ge5$, found its unique
+minimum and determined the routing rate for $3\le m\le7$. He also checked the
+ternary rule of~\cite[Remark~2]{zll} for $3\le m\le12$. We construct routings
+that attain the bound for every $m\ge5$ and prove that the ternary rule recovers
+all messages for every $m\ge3$.
+
+\begin{theorem}\label{thm:main}
+The supremum of the common zero-error binary coding rates on $G_m$ with fixed
+schedules is one. The maximum common fractional routing rate is
+\begin{equation}\label{eq:rate}
+ R_m=\begin{cases}
+  1,&m=3,4,\\[3pt]
+  \displaystyle\frac{4m^2-9m-1}{4m^2-7m-9},&m\ge5.
+ \end{cases}
+\end{equation}
+Its minimum is $22/23$, attained only at $m=7$. For $m\ge5$, an optimal routing
+whose path weights are multiples of $1/C$, with $C$ a positive integer, exists
+if and only if
+\begin{equation}\label{eq:least}
+             C_m=\frac{4m^2-7m-9}{\gcd(27,m-4)}
+             \quad\text{divides } C.
+\end{equation}
+Fewer than $12m$ paths suffice at $C=C_m$.
+\end{theorem}
+
+For example, $G_7$ has 21 vertices, 48 edges and 15 demands. Although $R_7=22/23$,
+integer path multiplicities at this rate require capacity at least 46. At capacity 46
+each demand receives 44 units. With $B=210$ batches, the binary schedule in
+Section~\ref{sec:code} sends 420 bits per demand in 439 rounds, giving $420/439>22/23$.
+
+\section{Optimal routing}\label{sec:route}
+For $m\ge5$ put $g=m-4$, $P=4m^2-9m-1$ and $S=4m^2-7m-9$. Price a short edge
+at 1 and a long edge at $m-3$ as in~\cite[Theorem~1]{jung}. A path of displacement
+$D$ with $k$ long steps costs at least $\max\{k(m-3),D-4k\}$, since each long
+step advances at most $m+1$. For $D=3m-1$ this gives $3m-9$ by considering
+$k\le2$ and $k\ge3$. For $D=2m\pm1$ it gives $2m-5$ unless $k=2$. Two long
+steps have even total displacement, so in that case at least one short step is
+needed and the price is again at least $2m-5$.
+
+The forward paths $\word{LLX},\word{LHX},\word{LLH}$ attain these bounds for
+$D=2m-1,2m+1,3m-1$, respectively. The total edge price is $P$ and the sum of
+the demand distances is $S$. Hence $R_m S\le P$.
+
+\begin{lemma}\label{lem:reverse}
+Let $d_i$ be the number of demands crossing the cut after vertex $i$, where
+$0\le i<3m-1$. In every routing attaining $P/S$, all long edges carry traffic
+only in the increasing direction, and the load from $i+1$ to $i$ is $gd_i/S$.
+\end{lemma}
+\begin{proof}
+Equality in the price bound forces every edge to be saturated, every demand to
+receive exactly $P/S$, and every path of positive weight to be shortest. A backward
+long step costs $m-3$ out of a budget of at most $3(m-3)$. Since a unit of price
+allows an advance of at most $(m+1)/(m-3)$, a path containing such a step has
+displacement at most $2(m+1)-(m-1)=m+3<2m-1$, a contradiction.
+
+On the circle obtained by reading the vertex indices modulo $3m$, each vertex
+has three incoming and three outgoing steps. The prefix ending at $i$ therefore
+has as many outgoing steps as incoming steps. The outgoing steps are precisely
+the physical edges crossing the cut, and the incoming steps are precisely its
+$d_i$ crossing demands. Thus the total load across the cut is $d_i$ and the net
+forward load is $d_iP/S$. All backward traffic uses $\{i,i+1\}$, so its load is
+$d_i(1-P/S)/2=gd_i/S$.
+\end{proof}
+
+Since $d_0=3$ and $d_1=5$, integrality after scaling by $C$ requires $3Cg/S$ and
+$5Cg/S$ to be integers. It follows that $S\mid Cg$. Evaluating $S$ at $m=4$ gives
+$\gcd(S,g)=\gcd(27,m-4)$, proving the necessity in~\eqref{eq:least}.
+
+\paragraph{Construction of a matching flow.}
+A word of positive steps summing to $n$ traces a circuit with exactly
+one step that wraps around the end of the line. Removing that step leaves a path
+for the corresponding demand. Giving the word the same weight at all $n$ starting
+vertices contributes that weight to each edge or demand of type $d$ for every
+occurrence of $d$ in the word.
+
+For $m=3$ use $\word{XHH},\word{XLLH},\word{XXXLH}$ at all starts with respective
+weights $2/9,4/9,1/9$. For $m=4$ use $\word{XXHH},\word{LLLL}$ with weights
+$1/2,1/4$. Counting letters gives unit load on each edge and unit delivery
+to each demand. The three demands originating at zero give the matching upper bound.
+
+For $m\ge5$, scale the edge capacities to $S$. Lemma~\ref{lem:reverse} prescribes
+$gd_i$ units of backward traffic on the short edge at $i$. We realize this load by
+starting the word $\negx\word{HLH}$ at $i+1$, where $\negx$ denotes a step of $-1$.
+For instance, in $G_7$ the circuit $9,8,16,1,9$ yields the path $1,9,8,16$
+after removal of the wrap from 16 to 1. At capacity 46 this path carries 15 units.
+
+The remaining paths come from $\word{X}^{m-2}\word{HH}$ and the three orders of
+the long steps in $\word{XLHL}$. Interchanging adjacent long steps preserves all
+short loads and the endpoints of the interchanged segment. Appendix~\ref{app:flow}
+gives the exchanges that balance the long loads, proves nonnegativity, and rounds
+the construction to capacity $C_m$. Multiplying all multiplicities by any positive
+integer proves sufficiency in~\eqref{eq:least}.
+
+This proves~\eqref{eq:rate}. For integers $m\ge5$, the difference
+$23P-22S=(m-7)(4m-25)$ is nonnegative and vanishes only at $m=7$.
+Thus $R_m$ has the unique minimum $22/23$.
+
+\section{A uniform coding rule}\label{sec:code}
+Fix $m\ge3$ and put $n=3m$. For each step length $d$ maintain a queue of length
+$d$. Initially entry $i$, numbered from zero at the head, holds the message from
+$i$ to $n-d+i$. At vertex $j$ remove the heads in order $(1,m+1,m-1)$, apply a
+fixed linear map and append the outputs to the corresponding queues. An output
+of type $d$ goes to $j+d$ if $j+d<n$. Otherwise it must reproduce the message
+intended for $j$. Final entry $i$ is produced at $n-d+i$, so exact decoding is
+equivalent to restoration of the initial queue state.
+
+\begin{lemma}\label{lem:code}
+In a field containing $t,u$ with $t+u=tu=1$, the map
+\[
+ G=\begin{pmatrix}1&1&1\\1&1&t\\-1&-u&0\end{pmatrix}
+\]
+returns every initial queue state after $3m$ updates.
+\end{lemma}
+\begin{proof}
+Continue the updates indefinitely. Let $v$ be the vector of head sequences and
+$E$ the forward shift. The type-$d$ output at time $j$ becomes the head at
+time $j+d$, so $A(E)v=0$ with $A(z)=\operatorname{diag}(z,z^{m+1},z^{m-1})-G$.
+Since $t+u=tu=1$, the delay determinant~\cite[Eq.~(5)]{feedback} factors as
+\[
+ \det A(z)=z^{2m+1}-z^{2m}+z^{m+1}-z^m+z-1=(z-1)(1+z^m+z^{2m}).
+\]
+Multiply by the adjugate of $A(E)$ and then by $1+E+\cdots+E^{m-1}$ to obtain
+$(E^{3m}-1)v=0$. Each queue entry becomes a head after a fixed number of
+updates, so the entire state returns.
+\end{proof}
+
+Over $\F_3$ take $t=u=-1$. Negating the second queue conjugates $G$ by
+$\operatorname{diag}(1,-1,1)$, giving the ternary rule of~\cite[Remark~2]{zll}.
+Thus its transfer matrix is the identity for every $m\ge3$.
+
+\paragraph{Binary schedule.}
+Over $\F_4$ choose $t$ with $t^2+t+1=0$ and set $u=t+1$. Represent each symbol by
+two bits in the basis $(1,t)$. In batch $b=0,\ldots,B-1$, vertex $j$ sends bit
+$\ell\in\{0,1\}$ of each physical output in round $2b+j+\ell$.
+
+An input travelling a distance $d\ge2$ arrives in full by round $2b+j-d+1$.
+The first column of $G$ consists of ones in characteristic two, so only bit $\ell$
+of the short input is needed for bit $\ell$ of an output. That bit is local or
+arrived in the preceding round. Consecutive batches occupy disjoint rounds on
+each edge. The last sender is vertex $n-2$ and rounds start at zero, giving rate
+\[
+                    \frac{2B}{2B+3m-2}\longrightarrow1.
+\]
+Conversely, the three independent messages originating at zero must leave on its
+three edges, each carrying at most one bit per round. This proves the coding
+assertion of Theorem~\ref{thm:main}.
+
+\paragraph{Formal verification.}
+The Lean proofs establish both rates, the unique minimum, the reverse loads and
+the denominator criterion. At capacity $C_m$ they give an optimal routing on fewer
+than $12m$ simple paths. The proof first constructs weighted walks and then erases
+cycles, preserving deliveries without increasing edge loads or the number of paths.
+
+\clearpage
+\appendix
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{3pt}
+\setlength{\intextsep}{8pt}
+\setlength{\abovecaptionskip}{3pt}
+\section{Matching flows and the least denominator}\label{app:flow}
+Throughout the appendix $m\ge5$ and $n=3m$. Read all indices modulo $n$ in $\{0,\ldots,n-1\}$. A slot of type $d$ at site $i$ is an edge
+if $i+d<n$ and a wrap otherwise. Its target load is $D_d(i)=S-2g\,\mathbf{1}_{\{i+d\ge n\}}$.
+
+\paragraph{Path weights.}
+Put $a_i=\min(i+1,n-1-i)$ and $d_i=\sum_{d\in\{1,L,H\}}\min(d,a_i)$. This counts the demands
+crossing the cut after $i$ because the $d$ wraps pair the first $d$ sites with the last $d$ in order.
+Thus $d_{n-1}=0$. In Table~\ref{tab:flow} the first row gives paths of length $m-1$ and the other
+rows give paths of length three. With weight $q$ per start in the first row, saturation requires
+$(7m-1)S-3(2m+1)P=n(m-4)q$. Set
+\[
+ q=\frac{4m^2+5m-3}{3m},\qquad T=S-(m-2)q,\qquad
+ Z_i=gd_i,\qquad F_i=T-Z_i-2g\,\mathbf{1}_{\{i=n-1\}} .
+\]
+Write $[x]_+=\max(x,0)$. Use the weights of Table~\ref{tab:flow} at each $i$. The circuit in the last row visits $i+1,i,i+H,i+2m$ before returning. Each such circuit has one wrap and four distinct sites. The positive circuits each go once around the circle.
+
+\begin{table}[!ht]
+\small
+\centering
+\caption{Path weights before division by $S$. The last row is omitted for $i=n-1$.}
+\label{tab:flow}
+\begin{tabular*}{.91\linewidth}{@{\extracolsep{\fill}}ccc@{}}
+\toprule
+Start & Steps & Amount\\
+\midrule
+$i$ & $\word{X}^{m-2}\word{HH}$ & $q$\\
+$i$ & $\word{XHLL}$ & $U_i=[K_{i+1}]_+$\\
+$i$ & $\word{XLHL}$ & $F_i-U_i-V_i$\\
+$i$ & $\word{XLLH}$ & $V_i=[-K_{i+m}]_+$\\
+$i+1$ & $\negx\word{HLH}$ & $Z_i$\\
+\bottomrule
+\end{tabular*}
+\end{table}
+The short load is $(m-2)q+F_i+Z_i=D_1(i)$. With $U_i=V_i=0$, the two long loads are
+\[
+ B_L(j)=F_{j-1}+F_{j-(2m+1)}+Z_{j-H},\qquad B_H(j)=F_{j-m}+Z_j+Z_{j-2m}+2q.
+\]
+At $j$ let $K_j=gk_j$ be the signed weight of the exchange $LH\to HL$. A positive exchange
+moves an $L$ step from $j$ to $j+H$ and an $H$ step from $j+L$ to $j$. A negative exchange
+reverses this move. In $\word{XLHL}$ the two pairs start at $i+1$ and $i+m$, giving the indices
+of $U_i,V_i$. To reach the target loads we need
+\begin{equation}\label{eq:balance}
+ (B_L(j)-D_L(j))/g=k_j-k_{j-H},\qquad (D_H(j)-B_H(j))/g=k_j-k_{j-L}.
+\end{equation}
+
+\paragraph{Balancing the long edges.}
+For $0\le r<m$ set $a=(8m-3)/(6m)$, $b=(4m+3)/(3m)$, $c=(m+3)/(6m)$ and
+\[
+ k_r=a(m-1-2r),\qquad k_{m+r}=-c-b(m-1-r),\qquad k_{2m+r}=c+br .
+\]
+Write $j=um+r$, $e=\mathbf{1}_{\{r=0\}}$, $f=\mathbf{1}_{\{r=m-1\}}$ and $A=(2T-S)/g=(4m^2+m+3)/(3m)$.
+The three values of $d_{um+r}$ are $2r+3-f$, $2m+1-f$ and $2m-1-2r-f$. Substitution
+on both sides of each equality in \eqref{eq:balance} gives these entries, including the endpoints.
+\[
+\begin{array}{c|cc}
+ u & k_j-k_{j-H} & k_j-k_{j-L}\\ \hline
+ 0 & A-4r-1-e & q-5-4r+3f\\
+ 1 & A-4m+4r-1+e & q-4m+4r+3-f\\
+ 2 & A+1-3e & q-3+f
+\end{array}
+\]
+
+\paragraph{Nonnegativity.}
+Only $F_i-U_i-V_i$ could be negative. Write
+\[
+ E_i=d_i+2\mathbf{1}_{\{i=n-1\}}+[k_{i+1}]_++[-k_{i+m}]_+,\qquad M=2+2a(m-1).
+\]
+Then $F_i-U_i-V_i=T-gE_i$. Reflection $i\mapsto n-2-i$ preserves $E_i$ because
+$k_{m-1-j}=-k_j$ and the cut counts are symmetric. At $i=n-1$ we have $E_i=M$.
+For $0\le i\le m-2$ the expression is
+\[
+               2i+3+[a(m-3-2i)]_++c+b(m-1-i).
+\]
+This is convex in $i$. Its endpoint values are $M$ and $2m-1+b+c$. At $i=m-1$ the value
+is $2m+c$, and on $m\le i\le2m-2$ it is $2m+1$. Since $b+c<2$, $c<1$ and $2m+1\le M$,
+\begin{equation}\label{eq:slack}
+             F_i-U_i-V_i\ge T-gM=\frac{19m^2-37m+6}{3m}>0 .
+\end{equation}
+Deleting the unique wrap in each circuit gives a routing with delivery $P$ and capacity $S$.
+
+\paragraph{Integral path multiplicities.}
+Let $h=\gcd(S,g)=\gcd(27,m-4)$. Divide the amounts in Table~\ref{tab:flow} by $h$. Targets
+$S/h,P/h$ and reverse amounts $Z_i/h$ are integral. To round the remaining amounts, let
+$r=m-2$, $\bar q=q/h$ and let $(zv)_j=v_{j-1}$ be cyclic shift. Scalars added to vectors
+denote constant vectors. Put
+\[
+ e_i=\lceil(i+1)\bar q\rceil-(i+1)\bar q,\qquad Q=\bar q+(1-z)e,\qquad
+ F'=F/h+(z^r-1)e .
+\]
+Since $h$ divides $m-4$ and 27, it divides $4m^2+5m-3$, which is 81 at $m=4$.
+Thus $n\bar q$ is integral and $e$ is periodic. Each $Q_i$ is a difference of consecutive
+ceilings and is positive since $\bar q>1$. Use $Q_i$ in the first row. Its change in short loads is
+$(1+z+\cdots+z^{r-1})(1-z)e=(1-z^r)e$. Thus $F'$ gives the remaining short loads and
+is integral.
+
+\paragraph{Correction of the long loads.}
+Put $J=(z+z^{2m+1})(z^r+z^{r+H})$. The two long steps in the first row now contribute
+$(z^r+z^{r+H})Q$ instead of $2\bar q$ to the load before exchanges. Relative to the divided
+table, these changes satisfy
+\begin{align*}
+ \Delta B_L &=(z+z^{2m+1})(z^r-1)e=(1-z^H)Je,\\
+ -\Delta B_H&=z^m(1-z^r)e+(z-1)(z^r+z^{r+H})e=(1-z^L)Je .
+\end{align*}
+Both identities follow by expanding with $z^{3m}=1$ and $r+2H=3m$. By \eqref{eq:balance},
+$K/h+Je$ balances the loads. Its differences at shifts $H,L$ are integers, since both
+the pre-exchange loads and the targets are integers. Taking ceilings preserves these
+differences. Use $K'=\lceil K/h+Je\rceil$ in the definitions of the two swaps.
+
+Each coordinate of $Je$ sums four errors in $[0,1)$. Thus $0\le K'_j-K_j/h<5$. The
+second row increases by less than five, the fourth cannot increase, and $F'_i$ changes
+by less than one from $F_i/h$. The margin in \eqref{eq:slack} divided by $h$ exceeds six since
+$h\le m-4$ and $19m^2-37m+6-18m(m-4)=m^2+35m+6>0$. The resulting amounts are
+nonnegative integers. Rows one, three and five use at most $3n-1$ paths. Each $K'_j$
+adds at most one path in row two or four, according to its sign. This gives at most
+$4n-1$ paths. Dividing by $S/h$ attains the least possible denominator.
+
+\begin{thebibliography}{9}
+\small
+\setlength{\itemsep}{3pt}
+\bibitem{zll} X. Zhang, B. Li, and Z. Li, \emph{Small Counterexamples to the Li--Li Conjecture: Fifteen Vertices and Six Terminals}, \href{https://arxiv.org/abs/2612.32008v1}{arXiv:2612.32008v1}, 2026.
+\bibitem{jung} H.~C. Jung, ``The circulant-line family behind the fifteen-vertex Li--Li counterexample: Exact routing threshold, unique $22/23$ bound optimum, and fixed-code minimality,'' Zenodo, ver.~1.0.1, Dec.~25, 2026, \href{https://doi.org/10.5281/zenodo.25618386}{doi:10.5281/zenodo.25618386}.
+\bibitem{feedback} S.~J. Schlecht and E.~A.~P. Habets, ``On lossless feedback delay networks,'' 2016, \href{https://arxiv.org/abs/1606.07729}{arXiv:1606.07729}.
+\end{thebibliography}
+\end{document}

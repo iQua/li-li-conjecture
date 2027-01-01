@@ -1,0 +1,64 @@
+name = "nine_sites_native"
+version = "0.1.0"
+# The checking functions are compiled to machine code, which Lean loads when it evaluates a decision.
+# Lake loads a compiled library only if it has a single root, so every module is its own library.
+precompileModules = true
+defaultTargets = [
+  "ParallelMasks", "ParallelVisit", "MaskFilter", "Frontier", "Nested", "ReplayCPU", "JobPlan",
+  "EraseCPU", "KeySearch", "AnchorCPU", "PriceCPU", "CountCPU", "SharpCPU"
+]
+
+lean_lib = [
+  # The executable part of ../nine-sites. It does not use Mathlib.
+  { name = "NineSites.Census", srcDir = "../nine-sites" },
+  { name = "NineSites.Checker", srcDir = "../nine-sites" },
+  { name = "NineSites.Coord", srcDir = "../nine-sites" },
+  { name = "NineSites.Enum", srcDir = "../nine-sites" },
+  { name = "NineSites.Extract", srcDir = "../nine-sites" },
+  { name = "NineSites.Frame", srcDir = "../nine-sites" },
+  { name = "NineSites.GeneralChecker", srcDir = "../nine-sites" },
+  { name = "NineSites.Insertion", srcDir = "../nine-sites" },
+  { name = "NineSites.Loss.ChargeChecker", srcDir = "../nine-sites" },
+  { name = "NineSites.Match", srcDir = "../nine-sites" },
+  { name = "NineSites.Rank", srcDir = "../nine-sites" },
+  { name = "NineSites.Remove", srcDir = "../nine-sites" },
+  { name = "NineSites.Start", srcDir = "../nine-sites" },
+  { name = "NineSites.TopoChecker", srcDir = "../nine-sites" },
+  { name = "NineSites.Traverse", srcDir = "../nine-sites" },
+  # Searches, file readers and the Boolean functions that are decided.
+  { name = "ParallelMasks", srcDir = "checks" },
+  { name = "ParallelVisit", srcDir = "checks" },
+  { name = "MaskFilter", srcDir = "checks" },
+  { name = "Frontier", srcDir = "checks" },
+  { name = "Nested", srcDir = "checks" },
+  { name = "ReplayCPU", srcDir = "checks" },
+  { name = "JobPlan", srcDir = "checks" },
+  { name = "EraseCPU", srcDir = "checks" },
+  { name = "KeySearch", srcDir = "checks" },
+  { name = "AnchorCPU", srcDir = "checks" },
+  { name = "PriceCPU", srcDir = "checks" },
+  { name = "CountCPU", srcDir = "checks" },
+  { name = "SharpCPU", srcDir = "checks" },
+  # The decisions. They read the files in checks/inputs.
+  { name = "ProofBind", srcDir = "checks" },
+  { name = "ProofOrdinary", srcDir = "checks" },
+  { name = "ProofQuick", srcDir = "checks" },
+  { name = "ProofHeavy", srcDir = "checks" },
+  { name = "Proof189", srcDir = "checks" },
+  { name = "Proof226", srcDir = "checks" },
+  { name = "ProofRemove", srcDir = "checks" },
+  { name = "ProofExtract", srcDir = "checks" },
+  { name = "ProofCount", srcDir = "checks" },
+  { name = "ProofPay0", srcDir = "checks" },
+  { name = "ProofPay1", srcDir = "checks" },
+  { name = "ProofPay2", srcDir = "checks" },
+  { name = "ProofPay3", srcDir = "checks" },
+  { name = "ProofPay4", srcDir = "checks" },
+  { name = "ProofPay5", srcDir = "checks" },
+  { name = "ProofSharp0", srcDir = "checks" },
+  { name = "ProofSharp1", srcDir = "checks" },
+  { name = "ProofSharp2", srcDir = "checks" },
+  { name = "ProofSharp3", srcDir = "checks" },
+  { name = "ProofSharp4", srcDir = "checks" },
+  { name = "ProofSharp5", srcDir = "checks" }
+]

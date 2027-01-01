@@ -1,0 +1,6 @@
+{"version": "1.2.0",
+ "packagesDir": ".lake/packages",
+ "packages": [],
+ "name": "nine_sites_native",
+ "lakeDir": ".lake",
+ "fixedToolchain": false}

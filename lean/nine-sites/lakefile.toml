@@ -1,0 +1,56 @@
+name = "nine_sites"
+version = "0.1.0"
+defaultTargets = ["Entropy", "NineSites"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.34.1"
+
+[[lean_lib]]
+name = "Entropy"
+globs = ["Entropy.+"]
+
+[[lean_lib]]
+name = "NineSites"
+globs = ["NineSites.+"]
+
+[[lean_exe]]
+name = "ninecheck"
+root = "CheckMain"
+
+[[lean_exe]]
+name = "ninegeneral"
+root = "GeneralMain"
+
+[[lean_exe]]
+name = "ninetopo"
+root = "TopoMain"
+
+[[lean_exe]]
+name = "ninevisit"
+root = "VisitMain"
+
+[[lean_exe]]
+name = "ninequick"
+root = "QuickMain"
+
+[[lean_exe]]
+name = "nineremove"
+root = "RemoveMain"
+
+[[lean_exe]]
+name = "nineextract"
+root = "ExtractMain"
+
+[[lean_exe]]
+name = "ninestart"
+root = "StartMain"
+
+[[lean_exe]]
+name = "ninecensus"
+root = "CensusMain"
+
+[[lean_exe]]
+name = "ninecharge"
+root = "ChargeMain"

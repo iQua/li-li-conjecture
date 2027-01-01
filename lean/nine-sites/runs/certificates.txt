@@ -1,0 +1,38 @@
+# ninecheck on tables.bin and prices.bin, ninegeneral on the tables left by the streams
+general 2374 signed 39
+accepted 2374 general certificates, 2498007 rows
+accepted 39 signed certificates
+Range 0 250000 accepted 249700 left 300 weights 5390799
+Range 250000 500000 accepted 249915 left 85 weights 6163125
+Range 500000 750000 accepted 249902 left 98 weights 6346756
+Range 750000 1000000 accepted 249958 left 42 weights 6441859
+Range 1000000 1250000 accepted 249892 left 108 weights 6507291
+Range 1250000 1500000 accepted 249818 left 182 weights 6637668
+Range 1500000 1750000 accepted 249964 left 36 weights 7525625
+Range 1750000 2000000 accepted 249908 left 92 weights 7316750
+Range 2000000 2250000 accepted 249921 left 79 weights 7434934
+Range 2250000 2500000 accepted 249936 left 64 weights 7827651
+Range 2500000 2750000 accepted 249966 left 34 weights 8561180
+Range 2750000 3000000 accepted 249937 left 63 weights 8379329
+Range 3000000 3250000 accepted 249916 left 84 weights 8377896
+Range 3250000 3500000 accepted 249955 left 45 weights 8218651
+Range 3500000 3750000 accepted 249957 left 43 weights 8362724
+Range 3750000 4000000 accepted 249938 left 62 weights 8249685
+Range 4000000 4250000 accepted 249950 left 50 weights 8149351
+Range 4250000 4500000 accepted 249972 left 28 weights 8426400
+Range 4500000 4750000 accepted 249932 left 68 weights 7456716
+Range 4750000 5000000 accepted 249880 left 120 weights 8935215
+Range 5000000 5250000 accepted 249928 left 72 weights 9236961
+Range 5250000 5500000 accepted 249925 left 75 weights 8961578
+Range 5500000 5750000 accepted 249907 left 93 weights 8821907
+Range 5750000 6000000 accepted 249896 left 104 weights 8136573
+Range 6000000 6250000 accepted 249918 left 82 weights 9489541
+Range 6250000 6500000 accepted 249929 left 71 weights 8229080
+Range 6500000 6750000 accepted 249906 left 94 weights 8250695
+Range 6750000 7000000 accepted 249921 left 79 weights 8406597
+Range 7000000 7250000 accepted 249942 left 58 weights 8803657
+Range 7250000 7254923 accepted 4921 left 2 weights 196727
+left by the streams 2413 certified separately 2413
+coverage complete
+# ninegeneral on the two supplementary tables
+accepted 2 signed certificates

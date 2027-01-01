@@ -1,0 +1,38 @@
+# ninecharge on prices.bin and on the certificates outside the streams, by tools/run_charges.sh with 2 jobs (38 minutes)
+# the largest ratio is the charge divided by the total length of the maximal pairs; it may be at most 2
+general 2374 signed 39
+general certificates accepted 2374 largest ratio 31/22
+signed certificates accepted 39 largest ratio 11/14
+signed certificates accepted 2 largest ratio 13/18
+Range 0 250000 accepted 249700 left 300 largest ratio 28/19
+Range 250000 500000 accepted 249915 left 85 largest ratio 34/21
+Range 500000 750000 accepted 249902 left 98 largest ratio 36/25
+Range 750000 1000000 accepted 249958 left 42 largest ratio 17/12
+Range 1000000 1250000 accepted 249892 left 108 largest ratio 24/13
+Range 1250000 1500000 accepted 249818 left 182 largest ratio 34/21
+Range 1500000 1750000 accepted 249964 left 36 largest ratio 17/13
+Range 1750000 2000000 accepted 249908 left 92 largest ratio 14/9
+Range 2000000 2250000 accepted 249921 left 79 largest ratio 20/17
+Range 2250000 2500000 accepted 249936 left 64 largest ratio 38/27
+Range 2500000 2750000 accepted 249966 left 34 largest ratio 27/20
+Range 2750000 3000000 accepted 249937 left 63 largest ratio 46/39
+Range 3000000 3250000 accepted 249916 left 84 largest ratio 14/11
+Range 3250000 3500000 accepted 249955 left 45 largest ratio 42/29
+Range 3500000 3750000 accepted 249957 left 43 largest ratio 26/21
+Range 3750000 4000000 accepted 249938 left 62 largest ratio 6/5
+Range 4000000 4250000 accepted 249950 left 50 largest ratio 46/33
+Range 4250000 4500000 accepted 249972 left 28 largest ratio 3/2
+Range 4500000 4750000 accepted 249932 left 68 largest ratio 34/25
+Range 4750000 5000000 accepted 249880 left 120 largest ratio 27/22
+Range 5000000 5250000 accepted 249928 left 72 largest ratio 38/31
+Range 5250000 5500000 accepted 249925 left 75 largest ratio 34/29
+Range 5500000 5750000 accepted 249907 left 93 largest ratio 36/23
+Range 5750000 6000000 accepted 249896 left 104 largest ratio 26/21
+Range 6000000 6250000 accepted 249918 left 82 largest ratio 6/5
+Range 6250000 6500000 accepted 249929 left 71 largest ratio 30/23
+Range 6500000 6750000 accepted 249906 left 94 largest ratio 3/2
+Range 6750000 7000000 accepted 249921 left 79 largest ratio 5/4
+Range 7000000 7250000 accepted 249942 left 58 largest ratio 37/29
+Range 7250000 7254923 accepted 4921 left 2 largest ratio 45/49
+left by the streams 2413 certified separately 2413
+coverage complete

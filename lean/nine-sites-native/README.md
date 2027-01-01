@@ -84,15 +84,11 @@ different schedule.
 
 ## Input files
 
-The input files are not in this repository. They are the files that the scripts in
-[nine-sites/tools](../nine-sites/tools/) take.
-
-| File | Content | SHA-256 |
-| --- | --- | --- |
-| `augmented.txt` | the 1,056,368 orbits: the 1,056,367 rows of a [public table](https://www.cas.mcmaster.ca/~deza/metric.html) and one more | `03e55e4893e1c9edcc1d688f968d8d5662d502747fd7cb55de3faa32b28431a2` |
-| `prices.bin` | 7,254,923 tables of 36 bytes each | `f77b1252ed7b457bc908ea47f909e79bb8fc7dca1917022d3e0c7d44b1187b9e` |
-| `removal/rm*.out` | hints for the removals, eight files | in [nine-sites/runs/sha256.txt](../nine-sites/runs/sha256.txt) |
-| `metric9/weights`, `metric9/extensions/added.json` | the certificates | through the packed files |
+The input files are `augmented.txt`, `prices.bin` and the directories `removal` and `metric9`. They are not in
+this repository. The [README of nine-sites](../nine-sites/README.md) says where to get them. The list of points
+is a [public table](https://www.cas.mcmaster.ca/~deza/metric.html) with 1,056,367 rows and one more row, and the
+other files are in a [release](https://github.com/iQua/li-li-conjecture/releases/tag/nine-sites-inputs) of this
+repository.
 
 [pack.py](scripts/pack.py) turns them into 18 printable files in `checks/inputs`, 1.4 GB in all, and compares
 their digests with [runs/inputs.sha256](runs/inputs.sha256).
@@ -101,7 +97,8 @@ their digests with [runs/inputs.sha256](runs/inputs.sha256).
 
 ```
 (cd ../nine-sites && lake exe cache get && lake build)
-python3 scripts/pack.py augmented.txt removal prices.bin metric9
+d=../nine-sites          # where the input files are
+python3 scripts/pack.py $d/augmented.txt $d/removal $d/prices.bin $d/metric9
 scripts/decide.sh        # the 21 decisions
 scripts/link.sh          # the theorems, their axioms, leanchecker
 ```

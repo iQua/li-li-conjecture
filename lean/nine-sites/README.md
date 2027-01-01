@@ -82,9 +82,27 @@ for the removals is assumed.
 | [leanchecker.txt](runs/leanchecker.txt) | the 116 modules replayed by the kernel with `leanchecker` |
 | [sha256.txt](runs/sha256.txt) | digests of the input files and of the programs used |
 
-No check failed. The input files of the programs (the list of points, the hints for the removals, the
-tables and their certificates) are not in this repository, so the runs cannot be repeated from this
-directory alone. The proofs do not need them. To build the programs, run
+No check failed. The proofs do not need the input files of the programs. To repeat the runs, get them as
+follows.
+
+| File | Content | Source |
+| --- | --- | --- |
+| `augmented.txt` | the list of 1,056,368 points | [make_points.py](tools/make_points.py), from [Orbits.zip](https://www.cas.mcmaster.ca/~deza/Orbits.zip) on the [page of A. Deza](https://www.cas.mcmaster.ca/~deza/metric.html) |
+| `prices.bin` | 7,254,923 tables of 36 bytes each | [release](https://github.com/iQua/li-li-conjecture/releases/tag/nine-sites-inputs) |
+| `removal/` | hints for the removals | `removal.tar.gz` in the same release |
+| `metric9/` | the certificates | `metric9.tar` in the same release |
+
+```
+curl -LO https://www.cas.mcmaster.ca/~deza/Orbits.zip
+python3 tools/make_points.py Orbits.zip augmented.txt
+base=https://github.com/iQua/li-li-conjecture/releases/download/nine-sites-inputs
+for f in prices.bin removal.tar.gz metric9.tar; do curl -LO $base/$f; done
+tar xzf removal.tar.gz && tar xf metric9.tar
+```
+
+The digests of `augmented.txt`, `prices.bin` and the files in `removal/` are in [sha256.txt](runs/sha256.txt).
+
+To build the programs, run
 
 ```
 lake build ninestart ninevisit ninequick nineremove nineextract ninecheck ninegeneral ninecensus ninecharge
